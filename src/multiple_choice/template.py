@@ -92,16 +92,16 @@ def getOptionsJavaScriptFromConfig(user_config, side: Template_side):
     need to be converted.
     """
 
-    user_config_front_options_javascript = (
-        "\n".join(
-            [
-                "const OPTIONS = {",
-                f"    maxQuestionsToShow: {user_config['maxQuestionsToShow']},",
-                f"    skipFlip: {'true' if user_config['skipFlip'] else 'false'}",
-                "};",
-            ]
-        )
-        + "\n"
+    # Replaces `const OPTIONS = {...};` inside getOptions() in card/front.html, so it
+    # keeps that indentation and adds no line break: with the default config the
+    # generated front template is identical to the file.
+    user_config_front_options_javascript = "\n".join(
+        [
+            "const OPTIONS = {",
+            f"            maxQuestionsToShow: {user_config['maxQuestionsToShow']},",
+            f"            skipFlip: {'true' if user_config['skipFlip'] else 'false'}",
+            "        };",
+        ]
     )
     user_config_back_options_javascript = (
         "const OPTIONS = {\n"

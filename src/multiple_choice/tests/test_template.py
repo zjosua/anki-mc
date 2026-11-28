@@ -15,6 +15,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import json
 import unittest
 from typing import Any
 from unittest.mock import MagicMock, call, patch
@@ -24,6 +25,7 @@ from multiple_choice.template import (
     add_missing_fields,
     adjust_number_of_question_fields,
     aio_model_name,
+    fillTemplateAndModelFromFile,
     get_front_template_with_added_field,
     get_front_template_with_removed_field,
     manage_multiple_choice_note_type,
@@ -106,6 +108,8 @@ MODEL_QFMT_Q1_TO_Q7 = """# Start of the template front
 
 # Rest of the template front with some fake matches: Q_4 Q_5 <div>
 """
+
+ADDON_PATH = "src/multiple_choice/"
 
 FIELDS_WITH_MISSING_DEFAULT_TITLE = [
     "Note ID",
@@ -218,6 +222,48 @@ class TestTemplateMethods(unittest.TestCase):
         set_front_template(field_dialog.model, "foobar3000")
 
         self.assertEqual(field_dialog.model["tmpls"][0]["qfmt"], "foobar3000")
+
+    @patch("multiple_choice.template.get_addon_path")
+    def test_given_default_config_when_fill_template_and_model_from_file_is_called_then_front_template_is_unchanged(
+        self, get_addon_path: MagicMock
+    ):
+        self.maxDiff = None
+        get_addon_path.return_value = ADDON_PATH
+        with open(ADDON_PATH + "config.json", encoding="utf-8") as f:
+            default_config = json.load(f)
+        with open(ADDON_PATH + "card/front.html", encoding="utf-8") as f:
+            default_front_template = f.read()
+        model = get_default_model()
+
+        fillTemplateAndModelFromFile(model, default_config)
+
+        self.assertEqual(model["tmpls"][0]["qfmt"], default_front_template)
+
+    @patch("multiple_choice.template.get_addon_path")
+    def test_given_user_config_when_fill_template_and_model_from_file_is_called_then_front_options_stay_inside_get_options(
+        self, get_addon_path: MagicMock
+    ):
+        self.maxDiff = None
+        get_addon_path.return_value = ADDON_PATH
+        with open(ADDON_PATH + "config.json", encoding="utf-8") as f:
+            user_config = json.load(f)
+        user_config["maxQuestionsToShow"] = 3
+        user_config["skipFlip"] = True
+        model = get_default_model()
+
+        fillTemplateAndModelFromFile(model, user_config)
+
+        self.assertIn(
+            "    function getOptions() {\n"
+            "        // Options are modified according to user's meta.json in the addon's folder\n"
+            "        const OPTIONS = {\n"
+            "            maxQuestionsToShow: 3,\n"
+            "            skipFlip: true\n"
+            "        };\n"
+            "        return OPTIONS;\n"
+            "    }\n",
+            model["tmpls"][0]["qfmt"],
+        )
 
     @patch("multiple_choice.template.update_model")
     @patch("multiple_choice.template.get_front_template_with_added_field")
