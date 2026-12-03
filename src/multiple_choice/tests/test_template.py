@@ -1,6 +1,8 @@
 # Multiple Choice for Anki
 
-# Copyright (C) 2023  3ter and zjosua
+# Copyright (C) 2026       caiocv18 <https://github.com/caiocv18>
+# Copyright (C) 2023       3ter <https://github.com/3ter>
+#                          zjosua <https://github.com/zjosua>
 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published

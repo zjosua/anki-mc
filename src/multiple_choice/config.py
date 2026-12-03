@@ -1,5 +1,6 @@
 # Multiple Choice for Anki
 #
+# Copyright (C) 2026       caiocv18 <https://github.com/caiocv18>
 # Copyright (C) 2018-2025  zjosua <https://github.com/zjosua>
 # Copyright (C) 2018-2023  3ter <https://github.com/3ter>
 #
