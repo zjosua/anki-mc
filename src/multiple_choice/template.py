@@ -1,9 +1,9 @@
 # Multiple Choice for Anki
 #
 # Copyright (C) 2026       caiocv18 <https://github.com/caiocv18>
+# Copyright (C) 2018-2026  zjosua <https://github.com/zjosua>
 # Copyright (C) 2018-2024  Maximilian Arzberger <https://github.com/Schlauer-Hax>
 # Copyright (C) 2018-2023  3ter <https://github.com/3ter>
-#                          zjosua <https://github.com/zjosua>
 #
 # This file is based on template.py from Glutanimate's
 # Cloze Overlapper Add-on for Anki
@@ -142,8 +142,8 @@ def fillTemplateAndModelFromFile(model, user_config={}):
             r"const OPTIONS.*?;",
             front_options_java_script,
             front_template,
-            1,
-            re.DOTALL,
+            count=1,
+            flags=re.DOTALL,
         )
     set_front_template(model, front_template)
 
@@ -153,8 +153,8 @@ def fillTemplateAndModelFromFile(model, user_config={}):
             r"const OPTIONS.*?;",
             back_options_java_script,
             back_template,
-            1,
-            re.DOTALL,
+            count=1,
+            flags=re.DOTALL,
         )
     set_back_template(model, back_template)
 
