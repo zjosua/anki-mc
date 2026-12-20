@@ -278,7 +278,19 @@
     // Naturally the number keys are an intuitive choice here. Unfortunately anki does capture those.
     // So the workaround is to hold the (left) 'Alt' key and then type the corresponding number to toggle the row.
     function addCheckboxTickingShortcuts() {
-        document.addEventListener('keydown', tickCheckboxOnNumberKeyDown, false);
+        window.mcNumberKeyListener = tickCheckboxOnNumberKeyDown;
+        document.addEventListener('keydown', window.mcNumberKeyListener, false);
+    }
+
+    /**
+     * Removes the shortcut listener of the previous card, if its back side was not shown (undo, bury, redraw).
+     *
+     * Anki desktop reuses the page between cards and every card declares tickCheckboxOnNumberKeyDown again
+     * as a new function, so the old listener can only be removed through the reference kept on window.
+     * A leftover listener toggles the same checkbox a second time and the shortcut seems dead.
+     */
+    function removeCheckboxTickingShortcuts() {
+        document.removeEventListener('keydown', window.mcNumberKeyListener, false);
     }
 
     function isMobile() {
@@ -301,6 +313,7 @@
             document.getElementById("Q_solutions").innerHTML = DEFAULT_SOLUTIONS;
         }
 
+        removeCheckboxTickingShortcuts();
         if (document.getElementById("Card_Type").innerHTML != 0 && !isMobile()) {
             addCheckboxTickingShortcuts();
         }
